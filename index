@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery</title>
+<style>
+  body{margin:0;font-family:sans-serif}
+  iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
+</style>
+</head>
+<body>
+<script>
+const app = 'https://script.google.com/macros/s/AKfycbxVtt13tXvifq0eIAXSt_P0MFLjD2er1EomHOKGPXhk05w17DMIQnig8Zg1xOAg0GgB/exec';
+const g = new URLSearchParams(location.search).get('g');
+if (g) {
+  const f = document.createElement('iframe');
+  f.src = app + '?g=' + encodeURIComponent(g);
+  f.allow = 'fullscreen';
+  document.body.append(f);
+} else {
+  document.body.textContent = 'ไม่พบงานนี้';
+}
+</script>
+</body>
+</html>
