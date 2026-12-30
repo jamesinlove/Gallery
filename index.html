@@ -5,14 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery</title>
 <style>
-  body{margin:0}
+  body{margin:0;font-family:sans-serif}
   iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
+  #go{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);white-space:nowrap;padding:16px 32px;border-radius:99px;background:#06c755;color:#fff;text-decoration:none;box-shadow:0 4px 20px #0006}
+  #go[hidden]{display:none}
 </style>
 </head>
 <body>
 <iframe id="app" allow="fullscreen; clipboard-write; camera"></iframe>
+<a id="go" hidden>เปิดแชตร้านเพื่อส่งรหัส</a>
 <script>
-document.getElementById('app').src = 'https://script.google.com/macros/s/AKfycbzd8GiEqfL9bfP6Oso1VoI2Hdi-AsUi5zATM-U5Ab8-eM7iPuntbVFXKwq12GyWsr30/exec' + location.search;
+const APP = 'https://script.google.com/macros/s/AKfycbx-KGTFNelJa9i81C2uUqnnDYRRp8TKiT7wv-DbuvV1WuSi0H-1H5upmfBnJvklHlM6/exec';
+document.getElementById('app').src = APP + location.search;
+const go = document.getElementById('go');
+addEventListener('message', e => {
+  if (!/\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.type !== 'pick') return;
+  go.hidden = !/^PIC-[0-9A-F]{8}$/.test(e.data.code);
+  go.href = 'https://line.me/R/oaMessage/%40940lixlx/?' + e.data.code;
+});
+go.onclick = () => setTimeout(() => go.hidden = true, 500);
 </script>
 </body>
 </html>
