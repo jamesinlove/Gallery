@@ -13,15 +13,15 @@
 </head>
 <body>
 <iframe id="app" allow="fullscreen; clipboard-write; camera"></iframe>
-<a id="go" hidden>เปิดแชตร้านเพื่อส่งรหัส</a>
+<a id="go" hidden>เข้าไลน์ร้านเลย</a>
 <script>
-const APP = 'https://script.google.com/macros/s/AKfycbxrhYEqxRLPt5p6Dc9Q5wpYtZx51nFE2Kyvz6T7o4q5H62pWNAkB25Oxeo17JOoopCt/exec';
+const APP = 'https://script.google.com/macros/s/AKfycbx-KGTFNelJa9i81C2uUqnnDYRRp8TKiT7wv-DbuvV1WuSi0H-1H5upmfBnJvklHlM6/exec';
 document.getElementById('app').src = APP + location.search;
 const go = document.getElementById('go');
 addEventListener('message', e => {
   if (!/\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.type !== 'pick') return;
   go.hidden = !/^PIC-[0-9A-F]{8}$/.test(e.data.code);
-  go.href = 'https://line.me/R/oaMessage/%40940lixlx/?' + e.data.code;
+  go.href = 'line://oaMessage/%40940lixlx/?' + e.data.code;
 });
 go.onclick = () => setTimeout(() => go.hidden = true, 500);
 </script>
